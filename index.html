@@ -1,36 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LAKSHMI CHIT</title>
-    <style>
-        /* This ensures the iframe takes up the full space of the container */
-        body, html {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100vh; /* Full Viewport Height */
-            overflow: hidden; /* Prevents double scrollbars */
-            background-color: #f4f6f9;
-        }
-        
-        /* The iframe wrapper */
-        .app-container {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Lakshmi Chit</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f4f6f9; color: #172b4d; font: 1rem/1.5 system-ui, sans-serif; }
+    main { padding: 2rem; max-width: 28rem; }
+    a { color: #164d80; font-weight: 600; }
+  </style>
 </head>
 <body>
-
-    <iframe 
-        class="app-container" 
-        src="https://script.google.com/macros/s/AKfycbxAPNrdhThGcc5tHkDa8GFv0kJ_7OSjMeZLi_UAqTaSqvi_5C1lRdXPEKQBZn-GT41pfg/exec" 
-        allowfullscreen="true" 
-        sandbox="allow-scripts allow-same-origin allow-popups allow-forms">
-    </iframe>
-
+  <main>
+    <h1>Lakshmi Chit</h1>
+    <p>Opening your private app. Sign in with the owner's Google account.</p>
+    <a id="app" href="https://script.google.com/macros/s/AKfycbxAPNrdhThGcc5tHkDa8GFv0kJ_7OSjMeZLi_UAqTaSqvi_5C1lRdXPEKQBZn-GT41pfg/exec">Open Lakshmi Chit</a>
+  </main>
+  <script>window.location.replace(document.getElementById('app').href);</script>
 </body>
 </html>
