@@ -1,11 +1,177 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="referrer" content="no-referrer">
-  <title>Lakshmi Chit</title>
-  <script>location.replace("https://script.google.com/macros/s/AKfycbxAPNrdhThGcc5tHkDa8GFv0kJ_7OSjMeZLi_UAqTaSqvi_5C1lRdXPEKQBZn-GT41pfg/exec");</script>
-  <noscript><meta http-equiv="refresh" content="0;url=https://script.google.com/macros/s/AKfycbxAPNrdhThGcc5tHkDa8GFv0kJ_7OSjMeZLi_UAqTaSqvi_5C1lRdXPEKQBZn-GT41pfg/exec"></noscript>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Lakshmi Chits Web Application">
+  <title>LAKSHMI CHITS</title>
+
+  <!-- Inline SVG favicon (prevents extra 404 network request on GitHub Pages) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f172a'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-size='52' font-weight='700'>LC</text></svg>">
+
+  <!-- Early connection hints to speed up Google Apps Script redirects -->
+  <link rel="dns-prefetch" href="https://script.google.com">
+  <link rel="dns-prefetch" href="https://script.googleusercontent.com">
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh; /* Fixes mobile browser address-bar cutoff */
+      overflow: hidden;
+      background-color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Fullscreen iframe */
+    #app-frame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    #app-frame.loaded {
+      opacity: 1;
+    }
+
+    /* Clean loading overlay */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: #f8fafc;
+      color: #0f172a;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #0f172a;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid #e2e8f0;
+      border-top-color: #0f172a;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    .status-text {
+      font-size: 0.875rem;
+      color: #64748b;
+    }
+
+    /* Fallback link if Google Apps Script takes too long */
+    #fallback {
+      display: none;
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    #fallback a {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 8px 16px;
+      background: #0f172a;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Automatic dark mode support */
+    @media (prefers-color-scheme: dark) {
+      html, body, #loader {
+        background-color: #0f172a;
+        color: #f8fafc;
+      }
+      .brand { color: #f8fafc; }
+      .spinner {
+        border-color: #1e293b;
+        border-top-color: #38bdf8;
+      }
+      .status-text, #fallback { color: #94a3b8; }
+      #fallback a {
+        background: #38bdf8;
+        color: #0f172a;
+      }
+    }
+  </style>
 </head>
-<body></body>
+<body>
+
+  <!-- Loading UI shown while Google Apps Script boots -->
+  <div id="loader" role="status" aria-live="polite">
+    <div class="spinner" aria-hidden="true"></div>
+    <div class="brand">LAKSHMI CHITS</div>
+    <div class="status-text">Loading application…</div>
+    <div id="fallback">
+      Taking longer than usual.<br>
+      <a href="https://script.google.com/macros/s/AKfycbz4M6x3aq16W29DoxaZOu7JKwoCkZ0KsBw2qTDa5_-NxD6g561KEKaljhxE-jx-Yh-V3A/exec" target="_top" rel="noopener">
+        Open App Directly
+      </a>
+    </div>
+  </div>
+
+  <iframe
+    id="app-frame"
+    title="Lakshmi Chits Application"
+    src="https://script.google.com/macros/s/AKfycbz4M6x3aq16W29DoxaZOu7JKwoCkZ0KsBw2qTDa5_-NxD6g561KEKaljhxE-jx-Yh-V3A/exec"
+    allowfullscreen
+    loading="eager"
+    sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox">
+  </iframe>
+
+  <script>
+    const frame = document.getElementById('app-frame');
+    const loader = document.getElementById('loader');
+    const fallback = document.getElementById('fallback');
+
+    // Show direct-open button if Google Apps Script cold start exceeds 10s
+    const slowTimer = setTimeout(() => {
+      fallback.style.display = 'block';
+    }, 10000);
+
+    frame.addEventListener('load', () => {
+      clearTimeout(slowTimer);
+      frame.classList.add('loaded');
+      loader.classList.add('hidden');
+    });
+  </script>
+
+</body>
 </html>
