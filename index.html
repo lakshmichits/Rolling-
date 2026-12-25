@@ -2,45 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LAKSHMI CHITS</title>
-
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f172a'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-size='52' font-weight='700'>LC</text></svg>">
-
-  <link rel="dns-prefetch" href="https://script.google.com">
-  <link rel="dns-prefetch" href="https://script.googleusercontent.com">
-
+  <meta http-equiv="refresh" content="0;url=https://script.google.com/macros/s/AKfycbz4M6x3aq16W29DoxaZOu7JKwoCkZ0KsBw2qTDa5_-NxD6g561KEKaljhxE-jx-Yh-V3A/exec">
+  <script>
+    window.location.replace("https://script.google.com/macros/s/AKfycbz4M6x3aq16W29DoxaZOu7JKwoCkZ0KsBw2qTDa5_-NxD6g561KEKaljhxE-jx-Yh-V3A/exec");
+  </script>
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-
     html, body {
       margin: 0;
-      padding: 0;
-      width: 100%;
       height: 100%;
-      height: 100dvh;
-      overflow: hidden;
-      background: #f8fafc;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    #app-frame {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    #app-frame.loaded { opacity: 1; }
-
-    #loader {
-      position: fixed;
-      inset: 0;
-      z-index: 10;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -48,101 +19,25 @@
       gap: 14px;
       background: #f8fafc;
       color: #0f172a;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-
-    #loader.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .brand {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-    }
-
     .spinner {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border: 3px solid #e2e8f0;
       border-top-color: #0f172a;
       border-radius: 50%;
       animation: spin 0.75s linear infinite;
     }
-
-    .status-text {
-      font-size: 0.875rem;
-      color: #64748b;
-    }
-
-    #fallback {
-      display: none;
-      margin-top: 8px;
-      text-align: center;
-      font-size: 0.85rem;
-      color: #64748b;
-    }
-
-    #fallback a {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 8px 16px;
-      background: #0f172a;
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: 500;
-    }
-
+    a { color: #2563eb; text-decoration: none; font-size: 0.9rem; }
     @keyframes spin { to { transform: rotate(360deg); } }
-
-    @media (prefers-color-scheme: dark) {
-      html, body, #loader { background: #0f172a; color: #f8fafc; }
-      .spinner { border-color: #1e293b; border-top-color: #38bdf8; }
-      .status-text, #fallback { color: #94a3b8; }
-      #fallback a { background: #38bdf8; color: #0f172a; }
-    }
   </style>
 </head>
 <body>
-
-  <div id="loader" role="status" aria-live="polite">
-    <div class="spinner" aria-hidden="true"></div>
-    <div class="brand">LAKSHMI CHITS</div>
-    <div class="status-text">Loading application…</div>
-    <div id="fallback">
-      Taking longer than usual.<br>
-      <a href="https://script.google.com/macros/s/AKfycbzWX-TNB3Qy7bkZXpMCNaznewmOlNxLdHCupbJpygEN2kHEmkXGWTMFrJOyVBeaA4C7vA/exec" target="_top" rel="noopener">
-        Open App Directly
-      </a>
-    </div>
-  </div>
-
-  <iframe
-    id="app-frame"
-    title="Lakshmi Chits"
-    src="https://script.google.com/macros/s/AKfycbzWX-TNB3Qy7bkZXpMCNaznewmOlNxLdHCupbJpygEN2kHEmkXGWTMFrJOyVBeaA4C7vA/exec"
-    allow="fullscreen"
-    allowfullscreen>
-  </iframe>
-
-  <script>
-    const frame = document.getElementById('app-frame');
-    const loader = document.getElementById('loader');
-    const fallback = document.getElementById('fallback');
-
-    const slowTimer = setTimeout(() => {
-      fallback.style.display = 'block';
-    }, 10000);
-
-    frame.addEventListener('load', () => {
-      clearTimeout(slowTimer);
-      frame.classList.add('loaded');
-      loader.classList.add('hidden');
-    });
-  </script>
-
+  <div class="spinner"></div>
+  <strong>LAKSHMI CHITS</strong>
+  <a href="https://script.google.com/macros/s/AKfycbz4M6x3aq16W29DoxaZOu7JKwoCkZ0KsBw2qTDa5_-NxD6g561KEKaljhxE-jx-Yh-V3A/exec">
+    Click here if not redirected automatically
+  </a>
 </body>
 </html>
